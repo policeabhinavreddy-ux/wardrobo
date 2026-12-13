@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Wardrobo — Men's Theme Tokens
+   Navy (#0E1527), Leather (#A3947D), Cobalt (#0047AB), Coral (#EB6147), Egg (#F7F7F7)
+   ========================================================================== */
+
+[data-gender="men"] {
+  --theme-primary: var(--m-navy);
+  --theme-accent: var(--m-cobalt);
+  --theme-secondary: var(--m-leather);
+  --theme-highlight: var(--m-coral);
+  --theme-soft: var(--m-egg);
+  --theme-tint: rgba(163, 148, 125, 0.18);
+  --theme-border: rgba(14, 21, 39, 0.14);
+  --theme-border-strong: rgba(0, 71, 171, 0.55);
+  --theme-on-primary: var(--m-egg);
+  --surface-card: var(--m-egg);
+  --surface-subtle: #EAE6DE;
+  --progress-grad: linear-gradient(90deg, var(--m-navy), var(--m-cobalt), var(--m-coral), var(--brand));
+}

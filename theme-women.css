@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Wardrobo — Women's Theme Tokens
+   Plum (#4F3037), Rose (#B76E79), Blush (#F2C6C2), Lavender (#9A7BB0), Lilac (#E7D8F1)
+   ========================================================================== */
+
+[data-gender="women"] {
+  --theme-primary: var(--w-plum);
+  --theme-accent: var(--w-rose);
+  --theme-secondary: var(--w-lavender);
+  --theme-highlight: var(--w-blush);
+  --theme-soft: #FAF5F7;
+  --theme-tint: rgba(231, 216, 241, 0.48);
+  --theme-border: rgba(79, 48, 55, 0.15);
+  --theme-border-strong: rgba(183, 110, 121, 0.55);
+  --theme-on-primary: #FAF5F7;
+  --surface-card: #FCF9FA;
+  --surface-subtle: #EFE4E9;
+  --progress-grad: linear-gradient(90deg, var(--w-plum), var(--w-rose), var(--w-lavender), var(--brand));
+}

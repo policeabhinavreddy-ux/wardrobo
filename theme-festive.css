@@ -1,0 +1,15 @@
+/* ==========================================================================
+   Wardrobo — Festive / Indian Wear Theme Tokens
+   Fuchsia (#F72585), Violet (#7209B7), Gold (#F4C542), Emerald (#00A896)
+   ========================================================================== */
+
+[data-festive="true"] {
+  --theme-primary: var(--f-violet);
+  --theme-accent: var(--f-fuchsia);
+  --theme-secondary: var(--f-emerald);
+  --theme-highlight: var(--f-gold);
+  --theme-tint: rgba(244, 197, 66, 0.22);
+  --theme-border: rgba(114, 9, 183, 0.18);
+  --theme-border-strong: rgba(247, 37, 133, 0.55);
+  --progress-grad: linear-gradient(90deg, var(--f-fuchsia), var(--f-violet), var(--f-gold), var(--f-emerald));
+}

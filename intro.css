@@ -1,0 +1,525 @@
+/* ==========================================================================
+   Wardrobo — 15-Second Animated Intro Stylesheet (Light Cloud Dancer Base)
+   Strictly uses transform & opacity for animations.
+   ========================================================================== */
+
+:root {
+  --intro-base: #f0eee9;
+  --intro-ink: #18202b;
+  --intro-brand: #ff6b35;
+  --intro-cobalt: #0047ab;
+  --intro-emerald: #00a896;
+  --intro-gold: #f4c542;
+  --intro-fuchsia: #f72585;
+  --intro-violet: #7209b7;
+  --intro-mustard: #e1ad01;
+}
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(242, 198, 194, 0.45), transparent 52%),
+    radial-gradient(circle at 82% 78%, rgba(231, 216, 241, 0.52), transparent 52%),
+    var(--intro-base);
+  color: var(--intro-ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.intro-overlay[hidden] {
+  display: none;
+}
+
+.intro-overlay.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Warm festive atmosphere layer (opacity only during Indian wear twirl) */
+.intro-festive-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(247, 37, 133, 0.22), transparent 55%),
+    radial-gradient(circle at 80% 30%, rgba(244, 197, 66, 0.32), transparent 55%),
+    radial-gradient(circle at 50% 85%, rgba(0, 168, 150, 0.22), transparent 60%);
+}
+
+/* Top Corner Controls: Sound & Skip */
+.intro-topbar {
+  position: absolute;
+  top: max(0.85rem, env(safe-area-inset-top));
+  left: 0.9rem;
+  right: 0.9rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.intro-ctrl-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 32, 43, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--intro-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(24, 32, 43, 0.08);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.intro-ctrl-btn:hover {
+  transform: scale(1.04);
+}
+
+.intro-ctrl-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Stage Container */
+.intro-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 1120px;
+  max-height: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 2rem;
+}
+
+.intro-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 2.25rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-figure-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.intro-figure-svg [data-part] * {
+  transition: fill 0.35s ease;
+}
+
+/* ==========================================================================
+   Scene 1 (0.0 - 2.2s): Wardrobo Logo Draw-In + Spinning Color Ring
+   ========================================================================== */
+.intro-draw-logo {
+  width: clamp(200px, 55vw, 320px);
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.intro-draw-logo .w-stroke {
+  stroke-dasharray: 54;
+  stroke-dashoffset: 54;
+}
+
+.intro-draw-logo .w-hook {
+  stroke-dasharray: 56;
+  stroke-dashoffset: 56;
+  opacity: 0;
+}
+
+.intro-dot-core {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, var(--intro-brand) 58%, var(--intro-violet) 100%);
+  box-shadow: 0 0 24px rgba(255, 107, 53, 0.65);
+  opacity: 0;
+}
+
+.intro-ring-burst {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--intro-brand) 0deg 60deg,
+    var(--intro-fuchsia) 60deg 120deg,
+    var(--intro-mustard) 120deg 180deg,
+    var(--intro-emerald) 180deg 240deg,
+    var(--intro-cobalt) 240deg 300deg,
+    var(--intro-violet) 300deg 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 20px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 20px));
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Scene 2 (2.2 - 5.4s): Swatch Stream + 3-Figure Runway
+   ========================================================================== */
+.intro-swatch-stream {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.stream-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(24, 32, 43, 0.25);
+  opacity: 0;
+}
+
+.intro-runway-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 740px;
+}
+
+.runway-slot {
+  position: relative;
+  width: clamp(92px, 27vw, 155px);
+  overflow: hidden;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.runway-caption {
+  margin-top: 0.35rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(24, 32, 43, 0.12);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--intro-ink);
+  text-align: center;
+}
+
+.paint-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.45), rgba(0, 168, 150, 0.45), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Scene 3 (5.4 - 8.2s): Base / Mid / Outer Layering
+   ========================================================================== */
+.intro-layer-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.layer-figure-wrap {
+  position: relative;
+  width: clamp(145px, 40vw, 195px);
+}
+
+.layer-labels-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.layer-tag {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(24, 32, 43, 0.22);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--intro-ink);
+  opacity: 0;
+}
+
+.layer-tag[data-layer-label="base"] { border-color: var(--intro-emerald); color: #055148; }
+.layer-tag[data-layer-label="mid"] { border-color: var(--intro-mustard); color: #5c4300; }
+.layer-tag[data-layer-label="outer"] { border-color: var(--intro-cobalt); color: #003580; }
+
+.intro-sparkle {
+  position: absolute;
+  top: 8%;
+  right: -12%;
+  width: 44px;
+  height: 44px;
+  color: var(--intro-mustard);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Scene 4 (8.2 - 11.2s): Indian Wear Twirl
+   ========================================================================== */
+.intro-festive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(96px, 130px));
+  gap: 0.65rem 1rem;
+  align-items: end;
+  justify-items: center;
+}
+
+.festive-slot {
+  width: clamp(92px, 26vw, 140px);
+}
+
+/* ==========================================================================
+   Scene 5 (11.2 - 13.0s): Camera Reticle Sweep + "Mustard #E1AD01"
+   ========================================================================== */
+.intro-scan-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scan-figure-wrap {
+  position: relative;
+  width: clamp(148px, 42vw, 195px);
+}
+
+.intro-reticle {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  border: 3px solid var(--intro-mustard);
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(225, 173, 1, 0.65);
+  opacity: 0;
+}
+
+.intro-detect-tag {
+  margin-top: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid var(--intro-mustard);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--intro-ink);
+  box-shadow: 0 8px 20px rgba(24, 32, 43, 0.12);
+  opacity: 0;
+}
+
+.detect-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--intro-mustard);
+}
+
+/* ==========================================================================
+   Scene 6 (13.0 - 13.8s): 8-Figure Lineup + Rippling Palette Bar
+   ========================================================================== */
+.intro-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 960px;
+  align-items: end;
+  justify-items: center;
+}
+
+.lineup-slot {
+  width: clamp(64px, 19vw, 108px);
+  opacity: 0;
+}
+
+.intro-palette-bar {
+  margin-top: 0.85rem;
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(24, 32, 43, 0.14);
+}
+
+.palette-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(24, 32, 43, 0.25);
+}
+
+/* ==========================================================================
+   Scene 7 (13.8 - 15.0s): Wipe + Wardrobo Logo + Tagline + Get Started
+   ========================================================================== */
+.intro-wipe-band {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    var(--intro-brand) 0%,
+    var(--intro-fuchsia) 25%,
+    var(--intro-gold) 50%,
+    var(--intro-emerald) 75%,
+    var(--intro-cobalt) 100%
+  );
+  opacity: 0;
+}
+
+.intro-finale-card {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(24, 32, 43, 0.1);
+  box-shadow: 0 20px 50px rgba(24, 32, 43, 0.1);
+}
+
+.intro-app-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(24, 32, 43, 0.18);
+}
+
+.wardrobo-wordmark {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  font-family: "Poppins", "DM Sans", sans-serif;
+  font-size: clamp(2.5rem, 10vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.word-letter {
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    var(--intro-ink) 0%,
+    var(--intro-cobalt) 35%,
+    var(--intro-fuchsia) 68%,
+    var(--intro-brand) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+}
+
+.intro-tagline {
+  margin: 0;
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  font-weight: 500;
+  color: var(--intro-ink);
+  opacity: 0;
+}
+
+.intro-cta-btn {
+  margin-top: 0.45rem;
+  min-height: 48px;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--intro-brand);
+  color: var(--intro-ink);
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(255, 107, 53, 0.35);
+  opacity: 0;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.intro-cta-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Reduced-motion: show only the final logo frame cleanly */
+.intro-overlay.is-reduced .intro-scene {
+  opacity: 0;
+}
+
+.intro-overlay.is-reduced #intro-scene-finale {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.intro-overlay.is-reduced .word-letter,
+.intro-overlay.is-reduced .intro-tagline,
+.intro-overlay.is-reduced .intro-cta-btn {
+  opacity: 1;
+}
+
+@media (min-width: 720px) {
+  .intro-festive-grid {
+    grid-template-columns: repeat(4, minmax(115px, 150px));
+    gap: 1.15rem;
+  }
+
+  .intro-lineup-grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.55rem;
+  }
+
+  .intro-runway-row {
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    transition-duration: 0.01ms;
+  }
+}

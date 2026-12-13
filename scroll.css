@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Wardrobo — Progressive CSS Scroll-Driven Animations
+   Wrapped in @supports (animation-timeline: view()) so content remains visible
+   by default when unsupported. Uses strictly transform & opacity (plus SVG
+   stitched thread stroke-dashoffset). Disabled under prefers-reduced-motion.
+   ========================================================================== */
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 60;
+  background: var(--progress-grad);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Scroll snap ONLY on the split hero container */
+.hero-split {
+  scroll-snap-align: start;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1. Thin scroll progress bar at top */
+    .scroll-progress-bar {
+      animation: wardroboProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes wardroboProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* 2. Hero panels subtle parallax on scroll */
+    .hero-panel-inner {
+      animation: heroParallax linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    @keyframes heroParallax {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-32px); opacity: 0.72; }
+    }
+
+    /* 3. Section headings slide & fade in */
+    .section-head-anim {
+      animation: headingReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    @keyframes headingReveal {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 4. Layering figure builds up layer by layer (Base -> Mid -> Outer) */
+    .layer-svg [data-layer="base"] {
+      animation: layerScrollIn linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+
+    .layer-svg [data-layer="mid"] {
+      animation: layerScrollIn linear both;
+      animation-timeline: view();
+      animation-range: entry 18% cover 42%;
+    }
+
+    .layer-svg [data-layer="outer"] {
+      animation: layerScrollIn linear both;
+      animation-timeline: view();
+      animation-range: entry 32% cover 56%;
+    }
+
+    @keyframes layerScrollIn {
+      from { opacity: 0; transform: translateY(-18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 5. Color swatches fan out like a fabric swatch book */
+    .color-grid .color-swatch-btn {
+      animation: swatchFanOut linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .color-grid .color-swatch-btn:nth-child(3n + 1) {
+      --fan-rot: -4deg;
+      --fan-x: -10px;
+    }
+
+    .color-grid .color-swatch-btn:nth-child(3n + 2) {
+      --fan-rot: 0deg;
+      --fan-x: 0px;
+    }
+
+    .color-grid .color-swatch-btn:nth-child(3n) {
+      --fan-rot: 4deg;
+      --fan-x: 10px;
+    }
+
+    @keyframes swatchFanOut {
+      from {
+        opacity: 0.25;
+        transform: translateX(var(--fan-x, 0px)) translateY(16px) rotate(var(--fan-rot, 0deg)) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+      }
+    }
+
+    /* 6. Stitched dashed thread draws down the page as user scrolls */
+    .stitched-thread-overlay-draw {
+      stroke-dashoffset: 600;
+      animation: threadStitchDraw linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes threadStitchDraw {
+      from { stroke-dashoffset: 600; }
+      to { stroke-dashoffset: 0; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar {
+    display: none;
+  }
+}

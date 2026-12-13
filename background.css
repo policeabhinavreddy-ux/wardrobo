@@ -1,0 +1,316 @@
+/* ==========================================================================
+   Wardrobo — Continuous Light Background (Cloud Dancer #F0EEE9)
+   Strictly uses transform & opacity for animations.
+   4 drifting color blobs, slowly moving woven fabric texture, 2 continuously
+   moving stitched dashed thread lines, and rising floating fabric items.
+   ========================================================================== */
+
+.creative-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--base);
+  transition: background-color 0.45s ease;
+}
+
+/* Slowly moving woven-fabric warp & weft texture (transform-only) */
+.fabric-weave {
+  position: absolute;
+  inset: -48px;
+  opacity: 0.48;
+  will-change: transform;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(24, 32, 43, 0.032) 0px,
+      rgba(24, 32, 43, 0.032) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(24, 32, 43, 0.028) 0px,
+      rgba(24, 32, 43, 0.028) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  animation: weaveDrift 24s linear infinite;
+}
+
+@keyframes weaveDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(24px, 24px, 0); }
+}
+
+/* 4 Soft Blurred Drifting Color Blobs */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.44;
+  will-change: transform;
+  transition: background 0.55s ease, opacity 0.45s ease;
+}
+
+.blob-1 {
+  width: 48vw;
+  height: 48vw;
+  max-width: 560px;
+  max-height: 560px;
+  top: -12%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(14, 21, 39, 0.24), transparent 72%);
+  animation: blobDrift1 24s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  width: 44vw;
+  height: 44vw;
+  max-width: 520px;
+  max-height: 520px;
+  top: 22%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(0, 71, 171, 0.28), transparent 72%);
+  animation: blobDrift2 28s ease-in-out infinite alternate;
+}
+
+.blob-3 {
+  width: 42vw;
+  height: 42vw;
+  max-width: 480px;
+  max-height: 480px;
+  bottom: -14%;
+  left: 12%;
+  background: radial-gradient(circle, rgba(163, 148, 125, 0.48), transparent 72%);
+  animation: blobDrift3 26s ease-in-out infinite alternate;
+}
+
+.blob-4 {
+  width: 36vw;
+  height: 36vw;
+  max-width: 420px;
+  max-height: 420px;
+  bottom: 18%;
+  right: 18%;
+  background: radial-gradient(circle, rgba(235, 97, 71, 0.2), transparent 72%);
+  animation: blobDrift4 22s ease-in-out infinite alternate;
+}
+
+/* Women Blob Variants (Rose gold, Blush, Lavender, Lilac) */
+[data-gender="women"] .blob-1 { background: radial-gradient(circle, rgba(183, 110, 121, 0.36), transparent 72%); }
+[data-gender="women"] .blob-2 { background: radial-gradient(circle, rgba(242, 198, 194, 0.65), transparent 72%); }
+[data-gender="women"] .blob-3 { background: radial-gradient(circle, rgba(154, 123, 176, 0.36), transparent 72%); }
+[data-gender="women"] .blob-4 { background: radial-gradient(circle, rgba(231, 216, 241, 0.72), transparent 72%); }
+
+/* Indian Wear Blob Variants (Fuchsia, Violet, Gold, Emerald) */
+[data-festive="true"] .blob-1 { background: radial-gradient(circle, rgba(247, 37, 133, 0.24), transparent 72%); }
+[data-festive="true"] .blob-2 { background: radial-gradient(circle, rgba(114, 9, 183, 0.22), transparent 72%); }
+[data-festive="true"] .blob-3 { background: radial-gradient(circle, rgba(244, 197, 66, 0.38), transparent 72%); }
+[data-festive="true"] .blob-4 { background: radial-gradient(circle, rgba(0, 168, 150, 0.26), transparent 72%); }
+
+@keyframes blobDrift1 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6%, 8%, 0) scale(1.08); }
+}
+
+@keyframes blobDrift2 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-7%, 5%, 0) scale(1.06); }
+}
+
+@keyframes blobDrift3 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(5%, -7%, 0) scale(1.09); }
+}
+
+@keyframes blobDrift4 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-5%, -6%, 0) scale(1.05); }
+}
+
+/* Theme-Specific Pattern Layers */
+.pattern-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+/* Men: geometric pinstripe & check grid */
+[data-gender="men"] .pattern-men {
+  opacity: 0.48;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(14, 21, 39, 0.045) 0px,
+      rgba(14, 21, 39, 0.045) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(163, 148, 125, 0.07) 0px,
+      rgba(163, 148, 125, 0.07) 1px,
+      transparent 1px,
+      transparent 56px
+    );
+}
+
+[data-gender="women"] .pattern-women { opacity: 0.14; }
+[data-festive="true"] .pattern-festive { opacity: 0.16; }
+[data-festive="true"] .pattern-men,
+[data-festive="true"] .pattern-women { opacity: 0.04; }
+
+/* Two Continuously Moving Stitched Dashed Thread Lines (transform-only) */
+.bg-thread {
+  position: absolute;
+  top: -120px;
+  bottom: -120px;
+  width: 48px;
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.thread-line-a {
+  left: 6%;
+  animation: threadSlideDown 14s linear infinite;
+}
+
+.thread-line-b {
+  right: 7%;
+  animation: threadSlideUp 18s linear infinite;
+}
+
+.bg-thread svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bg-thread-path {
+  fill: none;
+  stroke: var(--theme-accent);
+  stroke-width: 2;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+  transition: stroke 0.4s ease;
+}
+
+.bg-thread-curve {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.bg-thread-straight {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Women theme uses softer curved threads */
+[data-gender="women"] .bg-thread-curve { opacity: 1; }
+[data-gender="women"] .bg-thread-straight { opacity: 0; }
+
+@keyframes threadSlideDown {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 72px, 0); }
+}
+
+@keyframes threadSlideUp {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -72px, 0); }
+}
+
+/* Floating Fabric Items (20 desktop, 10 mobile; transform & opacity only) */
+.bg-floating-items {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.floating-fabric-item {
+  position: absolute;
+  bottom: -80px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fabricFloatRise var(--float-dur, 24s) linear var(--float-delay, 0s) infinite;
+}
+
+.floating-fabric-item svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes fabricFloatRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--float-rot, 0deg));
+  }
+  10% {
+    opacity: 0.13;
+  }
+  88% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(22px, -118vh, 0) rotate(calc(var(--float-rot, 0deg) + 28deg));
+  }
+}
+
+/* Decorative stitched dashed thread down the main content container */
+.sections-shell {
+  position: relative;
+}
+
+.stitched-thread-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  margin-left: -12px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.34;
+}
+
+.stitched-thread-svg { width: 24px; height: 100%; display: block; }
+
+.stitched-thread-path {
+  fill: none;
+  stroke: var(--theme-accent);
+  stroke-width: 2.2;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+}
+
+@media (max-width: 919px) {
+  .stitched-thread-wrap {
+    left: 16px;
+    margin-left: 0;
+    opacity: 0.24;
+  }
+}
+
+/* Pause ALL background animations when tab is hidden or reduced motion is enabled */
+.is-tab-hidden .creative-bg *,
+.is-tab-hidden .creative-bg {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fabric-weave,
+  .bg-blob,
+  .bg-thread,
+  .floating-fabric-item {
+    animation: none !important;
+  }
+
+  .floating-fabric-item {
+    opacity: 0.08;
+    bottom: 24%;
+  }
+}

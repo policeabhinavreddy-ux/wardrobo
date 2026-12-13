@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none" role="img" aria-label="Wardrobo logo">
+  <!-- Hanger hook appearing after the four W strokes draw in -->
+  <path
+    class="w-hook"
+    d="M44 22 C44 13, 52 9, 58 13 C62 16, 60 22, 54 24 L44 29"
+    stroke="#FF6B35"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Four W strokes forming a hanger-inspired W -->
+  <path class="w-stroke w-1" d="M12 22 L24 50" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
+  <path class="w-stroke w-2" d="M24 50 L44 29" stroke="#0047AB" stroke-width="4.5" stroke-linecap="round" />
+  <path class="w-stroke w-3" d="M44 29 L64 50" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" />
+  <path class="w-stroke w-4" d="M64 50 L76 22" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Wordmark -->
+  <text
+    x="90"
+    y="44"
+    fill="#18202B"
+    font-family="Poppins, -apple-system, BlinkMacSystemFont, sans-serif"
+    font-size="30"
+    font-weight="800"
+    letter-spacing="-0.8"
+  >Wardrobo</text>
+</svg>

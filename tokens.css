@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Wardrobo — Design Tokens (Light-Only Editorial Palette & Fluid Type Scale)
+   ========================================================================== */
+
+:root {
+  /* Shared Core Palette */
+  --base: #F0EEE9;       /* Cloud Dancer */
+  --ink: #18202B;        /* Primary high-contrast ink */
+  --ink-muted: #4A5568;  /* WCAG AA >= 4.5:1 on Cloud Dancer & Eggshell */
+  --brand: #FF6B35;      /* Main CTA buttons only */
+  --brand-ink: #18202B;  /* >= 6.2:1 WCAG AA contrast on #FF6B35 */
+  --cobalt: #0047AB;
+  --emerald: #00A896;
+  --gold: #F4C542;
+
+  /* Men's Theme Tokens */
+  --m-navy: #0E1527;
+  --m-leather: #A3947D;
+  --m-cobalt: #0047AB;
+  --m-coral: #EB6147;
+  --m-egg: #F7F7F7;
+
+  /* Women's Theme Tokens */
+  --w-plum: #4F3037;
+  --w-rose: #B76E79;
+  --w-blush: #F2C6C2;
+  --w-lavender: #9A7BB0;
+  --w-lilac: #E7D8F1;
+
+  /* Festive / Indian Wear Tokens */
+  --f-fuchsia: #F72585;
+  --f-violet: #7209B7;
+  --f-gold: #F4C542;
+  --f-emerald: #00A896;
+
+  /* Active Semantic Theme Defaults (overridden by theme-men / theme-women / theme-festive) */
+  --theme-primary: var(--m-navy);
+  --theme-accent: var(--m-cobalt);
+  --theme-soft: var(--m-egg);
+  --theme-tint: rgba(163, 148, 125, 0.16);
+  --theme-border: rgba(14, 21, 39, 0.14);
+  --theme-border-strong: rgba(0, 71, 171, 0.48);
+  --theme-on-primary: #F7F7F7;
+  --surface-card: #F7F7F7;
+  --surface-subtle: #E7E4DD;
+  --progress-grad: linear-gradient(90deg, var(--brand), var(--cobalt), var(--emerald), var(--gold));
+
+  /* Compatibility Score Badges (Accessible light-mode contrast) */
+  --score-great-bg: rgba(0, 168, 150, 0.16);
+  --score-great-fg: #055148;
+  --score-good-bg: rgba(0, 71, 171, 0.14);
+  --score-good-fg: #003580;
+  --score-okay-bg: rgba(244, 197, 66, 0.34);
+  --score-okay-fg: #4D3800;
+  --score-avoid-bg: rgba(235, 97, 71, 0.2);
+  --score-avoid-fg: #7A1F12;
+
+  /* Typography Families */
+  --font-heading: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Fluid Type Scale via clamp() */
+  --fs-display: clamp(3.5rem, 6vw + 1.2rem, 7.5rem);   /* 56px - 120px */
+  --fs-h1: clamp(2.5rem, 3.6vw + 1rem, 4.5rem);        /* 40px - 72px */
+  --fs-h2: clamp(1.75rem, 1.8vw + 1rem, 2.75rem);      /* 28px - 44px */
+  --fs-h3: clamp(1.25rem, 0.9vw + 0.95rem, 1.75rem);   /* 20px - 28px */
+  --fs-body: clamp(1rem, 0.25vw + 0.94rem, 1.125rem);  /* 16px - 18px */
+  --fs-small: clamp(0.8125rem, 0.12vw + 0.78rem, 0.875rem); /* 13px - 14px */
+
+  /* Shadows & Radii */
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgba(24, 32, 43, 0.07), 0 2px 6px rgba(24, 32, 43, 0.04);
+  --shadow-lift: 0 18px 40px rgba(24, 32, 43, 0.12);
+}

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" data-gender="men" data-festive="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wardrobo — Know what goes with what.</title>
+  <link rel="icon" type="image/svg+xml" href="wardrobo-icon.svg">
+  <link rel="apple-touch-icon" href="wardrobo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="theme-men.css">
+  <link rel="stylesheet" href="theme-women.css">
+  <link rel="stylesheet" href="theme-festive.css">
+  <link rel="stylesheet" href="background.css">
+  <link rel="stylesheet" href="scroll.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+  <!-- Scroll Progress Bar (brand gradient) -->
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Layered Light Continuous Animated Background (Cloud Dancer base) -->
+  <div id="creative-bg" class="creative-bg" aria-hidden="true">
+    <div class="fabric-weave"></div>
+    <span class="bg-blob blob-1"></span>
+    <span class="bg-blob blob-2"></span>
+    <span class="bg-blob blob-3"></span>
+    <span class="bg-blob blob-4"></span>
+
+    <div class="pattern-layer pattern-men"></div>
+
+    <!-- Women organic flowing curves & floral outlines -->
+    <svg class="pattern-layer pattern-women" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+      <path d="M-40 220 C160 120, 320 340, 520 210 C680 110, 760 260, 860 180" fill="none" stroke="#B76E79" stroke-width="2" />
+      <path d="M-40 520 C180 640, 360 400, 560 540 C700 620, 780 480, 860 560" fill="none" stroke="#9A7BB0" stroke-width="2" />
+      <circle cx="640" cy="180" r="46" fill="none" stroke="#B76E79" stroke-width="1.6" />
+      <circle cx="640" cy="180" r="22" fill="none" stroke="#4F3037" stroke-width="1.4" />
+      <circle cx="160" cy="600" r="54" fill="none" stroke="#9A7BB0" stroke-width="1.6" />
+    </svg>
+
+    <!-- Festive paisley & rangoli patterns -->
+    <svg class="pattern-layer pattern-festive" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke-width="1.8">
+        <circle cx="160" cy="180" r="52" stroke="#F72585" stroke-dasharray="6 6" />
+        <circle cx="160" cy="180" r="30" stroke="#F4C542" />
+        <path d="M630 170 C670 140, 700 200, 650 240 C610 220, 600 190, 630 170 Z" stroke="#7209B7" />
+        <circle cx="620" cy="590" r="64" stroke="#00A896" stroke-dasharray="8 6" />
+        <path d="M620 536 L634 576 L674 590 L634 604 L620 644 L606 604 L566 590 L606 576 Z" stroke="#F4C542" />
+      </g>
+    </svg>
+
+    <!-- Two continuously moving stitched dashed thread lines -->
+    <div class="bg-thread thread-line-a">
+      <svg viewBox="0 0 48 1200" preserveAspectRatio="none">
+        <path class="bg-thread-path bg-thread-straight" d="M24 0 L24 1200" />
+        <path class="bg-thread-path bg-thread-curve" d="M24 0 Q40 150 24 300 T24 600 T24 900 T24 1200" />
+      </svg>
+    </div>
+    <div class="bg-thread thread-line-b">
+      <svg viewBox="0 0 48 1200" preserveAspectRatio="none">
+        <path class="bg-thread-path bg-thread-straight" d="M24 0 L24 1200" />
+        <path class="bg-thread-path bg-thread-curve" d="M24 0 Q8 150 24 300 T24 600 T24 900 T24 1200" />
+      </svg>
+    </div>
+
+    <!-- Floating fabric items populated by background.js (20 desktop / 10 mobile) -->
+    <div id="bg-floating-items" class="bg-floating-items"></div>
+  </div>
+
+  <!-- 10-Second Animated Intro Overlay (Wardrobo) -->
+  <section id="wardrobo-intro" class="intro-overlay" aria-label="Wardrobo animated intro" hidden>
+    <div id="intro-festive-bg" class="intro-festive-bg" aria-hidden="true"></div>
+
+    <div class="intro-topbar">
+      <button type="button" id="intro-mute-btn" class="intro-ctrl-btn" aria-pressed="false" aria-label="Toggle intro sound">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        </svg>
+        <span class="mute-label">Sound off</span>
+      </button>
+
+      <button type="button" id="intro-skip-btn" class="intro-ctrl-btn">
+        <span>Skip</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 4 15 12 5 20 5 4" /><line x1="19" y1="5" x2="19" y2="19" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="intro-stage">
+      <div id="intro-scene-ring" class="intro-scene" aria-hidden="true">
+        <svg id="intro-draw-logo" class="intro-draw-logo" viewBox="0 0 260 64" fill="none">
+          <path class="w-hook" d="M44 22 C44 13, 52 9, 58 13 C62 16, 60 22, 54 24 L44 29" stroke="#FF6B35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="w-stroke w-1" d="M12 22 L24 50" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
+          <path class="w-stroke w-2" d="M24 50 L44 29" stroke="#0047AB" stroke-width="4.5" stroke-linecap="round" />
+          <path class="w-stroke w-3" d="M44 29 L64 50" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" />
+          <path class="w-stroke w-4" d="M64 50 L76 22" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
+          <text x="90" y="44" fill="#18202B" font-family="Poppins, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8">Wardrobo</text>
+        </svg>
+        <span id="intro-dot-core" class="intro-dot-core"></span>
+        <span id="intro-ring-burst" class="intro-ring-burst"></span>
+      </div>
+
+      <div id="intro-scene-runway" class="intro-scene" aria-hidden="true">
+        <div class="intro-swatch-stream">
+          <span class="stream-swatch" style="background:#FF3D81"></span>
+          <span class="stream-swatch" style="background:#FF6F59"></span>
+          <span class="stream-swatch" style="background:#E1AD01"></span>
+          <span class="stream-swatch" style="background:#2ECC71"></span>
+          <span class="stream-swatch" style="background:#1FC7B6"></span>
+          <span class="stream-swatch" style="background:#7C4DFF"></span>
+        </div>
+        <div id="intro-runway-row" class="intro-runway-row"></div>
+      </div>
+
+      <div id="intro-scene-layer" class="intro-scene" aria-hidden="true">
+        <div class="intro-layer-stage">
+          <div class="layer-figure-wrap">
+            <div id="intro-layer-figure"></div>
+            <svg id="intro-sparkle" class="intro-sparkle" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+            </svg>
+          </div>
+          <div class="layer-labels-row">
+            <span class="layer-tag" data-layer-label="base">Base</span>
+            <span class="layer-tag" data-layer-label="mid">Mid</span>
+            <span class="layer-tag" data-layer-label="outer">Outer</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="intro-scene-festive" class="intro-scene" aria-hidden="true">
+        <div id="intro-festive-grid" class="intro-festive-grid"></div>
+      </div>
+
+      <div id="intro-scene-scan" class="intro-scene" aria-hidden="true">
+        <div class="intro-scan-stage">
+          <div class="scan-figure-wrap">
+            <div id="intro-scan-figure"></div>
+            <span id="intro-reticle" class="intro-reticle"></span>
+          </div>
+          <div id="intro-detect-tag" class="intro-detect-tag">
+            <span class="detect-dot"></span>
+            <span>Mustard #E1AD01</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="intro-scene-lineup" class="intro-scene" aria-hidden="true">
+        <div id="intro-lineup-grid" class="intro-lineup-grid"></div>
+        <div class="intro-palette-bar">
+          <span class="palette-pill" style="background:#FF3D81"></span>
+          <span class="palette-pill" style="background:#FF6F59"></span>
+          <span class="palette-pill" style="background:#E1AD01"></span>
+          <span class="palette-pill" style="background:#2ECC71"></span>
+          <span class="palette-pill" style="background:#1FC7B6"></span>
+          <span class="palette-pill" style="background:#7C4DFF"></span>
+        </div>
+      </div>
+
+      <div id="intro-wipe-band" class="intro-wipe-band" aria-hidden="true"></div>
+      <div id="intro-scene-finale" class="intro-scene">
+        <div class="intro-finale-card">
+          <img src="wardrobo-icon.svg" alt="" class="intro-app-icon" width="64" height="64">
+          <h2 class="wardrobo-wordmark" aria-label="Wardrobo">
+            <span class="word-letter">W</span><span class="word-letter">a</span><span class="word-letter">r</span><span class="word-letter">d</span><span class="word-letter">r</span><span class="word-letter">o</span><span class="word-letter">b</span><span class="word-letter">o</span>
+          </h2>
+          <p id="intro-tagline" class="intro-tagline">Know what goes with what.</p>
+          <button type="button" id="intro-get-started" class="intro-cta-btn">Get started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Top Header with Animated Inline wardrobo-logo.svg -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#hero-split" class="brand-link" aria-label="Wardrobo home">
+        <svg class="header-logo-svg" viewBox="0 0 260 64" fill="none" role="img" aria-label="Wardrobo">
+          <path class="w-hook" d="M44 22 C44 13, 52 9, 58 13 C62 16, 60 22, 54 24 L44 29" stroke="#FF6B35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="w-stroke w-1" d="M12 22 L24 50" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
+          <path class="w-stroke w-2" d="M24 50 L44 29" stroke="#0047AB" stroke-width="4.5" stroke-linecap="round" />
+          <path class="w-stroke w-3" d="M44 29 L64 50" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" />
+          <path class="w-stroke w-4" d="M64 50 L76 22" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
+          <text x="90" y="44" fill="#18202B" font-family="Poppins, -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8">Wardrobo</text>
+        </svg>
+      </a>
+
+      <!-- Sticky Section Navigation (scroll-spy highlighted) -->
+      <nav class="desktop-nav" aria-label="Page sections">
+        <a href="#sec-color" class="nav-section-link is-active" data-section="sec-color">Color</a>
+        <a href="#sec-garments" class="nav-section-link" data-section="sec-garments">Garments</a>
+        <a href="#sec-preview" class="nav-section-link" data-section="sec-preview">Preview</a>
+        <a href="#sec-layers" class="nav-section-link" data-section="sec-layers">Layers</a>
+        <a href="#sec-scan" class="nav-section-link" data-section="sec-scan">Scan</a>
+        <a href="#sec-wardrobe" class="nav-section-link" data-section="sec-wardrobe">Wardrobe</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="mode-toggle" role="group" aria-label="Switch gender theme">
+          <button type="button" class="mode-btn is-active" data-mode="men" aria-pressed="true">Men</button>
+          <button type="button" class="mode-btn" data-mode="women" aria-pressed="false">Women</button>
+        </div>
+
+        <button
+          type="button"
+          id="indian-wear-toggle"
+          class="pill-toggle"
+          aria-pressed="false"
+          title="Switch in festive Indian wear tokens and combinations"
+        >
+          <span>Indian wear</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-header-intro"
+          class="pill-toggle"
+          title="Play 15-second Wardrobo animated intro"
+        >
+          <span>Play intro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Height Split-Screen Hero (Men Left / Women Right) -->
+  <section id="hero-split" class="hero-split" aria-label="Choose Men or Women experience">
+    <div class="hero-panel hero-panel-men is-expanded" data-hero-gender="men" tabindex="0">
+      <div class="hero-panel-inner">
+        <span class="hero-logo-badge"><img src="wardrobo-logo.svg" alt="Wardrobo"></span>
+        <h1 class="hero-display-word">Men</h1>
+        <p class="hero-one-liner">Tailored navy, crisp leather, and effortless color balance.</p>
+        <div class="hero-expand-content">
+          <p class="hero-blurb">Know what goes with what across shirts, trousers, layers, and festive kurtas.</p>
+          <div class="hero-shortcuts">
+            <button type="button" class="hero-shortcut-btn" data-jump-gender="men" data-jump-target="sec-color">Match colors</button>
+            <button type="button" class="hero-shortcut-btn" data-jump-gender="men" data-jump-target="sec-layers">Build layers</button>
+            <button type="button" class="hero-shortcut-btn" data-jump-gender="men" data-jump-target="sec-scan">Scan a garment</button>
+          </div>
+        </div>
+        <p class="hero-tap-hint">Tap to expand shortcuts</p>
+        <button type="button" class="cta-brand-btn hero-enter-btn" data-jump-gender="men" data-jump-target="sec-color">
+          <span>Explore Men</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-panel hero-panel-women" data-hero-gender="women" tabindex="0">
+      <div class="hero-panel-inner">
+        <span class="hero-logo-badge"><img src="wardrobo-logo.svg" alt="Wardrobo"></span>
+        <h2 class="hero-display-word">Women</h2>
+        <p class="hero-one-liner">Warm plum, soft rose, lavender layers, and festive drapes.</p>
+        <div class="hero-expand-content">
+          <p class="hero-blurb">Know what goes with what across tops, dresses, dupattas, sarees, and layers.</p>
+          <div class="hero-shortcuts">
+            <button type="button" class="hero-shortcut-btn" data-jump-gender="women" data-jump-target="sec-color">Match colors</button>
+            <button type="button" class="hero-shortcut-btn" data-jump-gender="women" data-jump-target="sec-layers">Build layers</button>
+            <button type="button" class="hero-shortcut-btn" data-jump-gender="women" data-jump-target="sec-scan">Scan a garment</button>
+          </div>
+        </div>
+        <p class="hero-tap-hint">Tap to expand shortcuts</p>
+        <button type="button" class="cta-brand-btn hero-enter-btn" data-jump-gender="women" data-jump-target="sec-color">
+          <span>Explore Women</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Ordered Editorial Sections linked by a Stitched Dashed Thread -->
+  <main class="sections-shell">
+    <div class="stitched-thread-wrap" aria-hidden="true">
+      <svg class="stitched-thread-svg" viewBox="0 0 24 1000" preserveAspectRatio="none">
+        <path class="stitched-thread-path stitched-thread-overlay-draw" d="M12 0 L12 1000" />
+      </svg>
+    </div>
+
+    <!-- SECTION 1: Pick a color -->
+    <section id="sec-color" class="app-section" aria-labelledby="title-sec-color">
+      <div class="section-header section-head-anim">
+        <span class="section-step-label">Step 1 of 6</span>
+        <h2 id="title-sec-color" class="section-title">Pick a color</h2>
+        <p class="section-desc">Choose your occasion, pick the garment slot you already have, and tap a fabric swatch below.</p>
+      </div>
+
+      <div class="section-card card-color-atelier">
+        <div class="color-controls-grid">
+          <div>
+            <h3 class="subblock-title">Occasion</h3>
+            <div id="occasion-list" class="occasion-list" role="group" aria-label="Filter by occasion"></div>
+          </div>
+          <div>
+            <h3 class="subblock-title">Garment slot</h3>
+            <div id="garment-list" class="garment-list" role="group" aria-label="Select anchor garment"></div>
+          </div>
+        </div>
+
+        <h3 class="subblock-title">Fabric swatch book <span id="active-garment-label" class="accent-text">for Shirt</span></h3>
+        <div id="color-grid" class="color-grid" role="group" aria-label="Pick garment color"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Garments -->
+    <section id="sec-garments" class="app-section" aria-labelledby="title-sec-garments">
+      <div class="section-header section-head-anim">
+        <span class="section-step-label">Step 2 of 6</span>
+        <h2 id="title-sec-garments" class="section-title">Garments</h2>
+        <p class="section-desc">Browse your wardrobe categories or search any garment type to auto-assign its layer role, formality, and seasons.</p>
+      </div>
+
+      <div class="section-card card-garment-rack">
+        <div id="garment-tabs-bar" class="garment-tabs-bar" role="tablist" aria-label="Garment categories"></div>
+
+        <div class="classifier-search-wrap">
+          <label for="classifier-search" class="sr-only">Search clothing type</label>
+          <svg class="search-icon ui-icon sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="classifier-search"
+            class="classifier-search"
+            placeholder="Search type (e.g. kurta, blazer, chinos, saree)..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div id="classifier-chips" class="garment-cards-grid" role="group" aria-label="Clothing types"></div>
+        <div id="classifier-result" class="classifier-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Outfit preview -->
+    <section id="sec-preview" class="app-section" aria-labelledby="title-sec-preview">
+      <div class="section-header section-head-anim">
+        <span class="section-step-label">Step 3 of 6</span>
+        <h2 id="title-sec-preview" class="section-title">Outfit preview</h2>
+        <p class="section-desc">Inspect your live SVG figure, color-wheel relationships, and three scored outfit combinations.</p>
+      </div>
+
+      <div class="section-card card-preview-studio">
+        <div class="preview-layout-grid">
+          <div>
+            <div class="panel-top">
+              <div>
+                <h3 class="subblock-title">Live look</h3>
+                <p id="preview-summary" class="muted-note">Men · Casual · Combination 1</p>
+              </div>
+              <div id="preview-score-badge" class="score-badge score-great">94% · Great</div>
+            </div>
+
+            <div class="preview-visual-row">
+              <div class="preview-stage">
+                <!-- Men Flat Outfit Illustration -->
+                <svg id="svg-men" class="outfit-svg" viewBox="0 0 320 380" role="img" aria-label="Men outfit color preview illustration">
+                  <ellipse cx="160" cy="356" rx="84" ry="12" class="svg-shadow" />
+                  <circle cx="160" cy="48" r="24" class="svg-skin" />
+                  <path d="M138 42 C138 24, 182 24, 182 42 C178 32, 142 32, 138 42 Z" class="svg-hair" />
+                  <rect x="150" y="68" width="20" height="18" rx="6" class="svg-skin" />
+                  <g data-garment="trousers">
+                    <path class="garment-fill" d="M114 196 L206 196 L216 332 L174 332 L160 244 L146 332 L104 332 Z" />
+                    <line x1="160" y1="202" x2="160" y2="244" class="svg-detail-line" />
+                  </g>
+                  <g data-garment="shirt">
+                    <path class="garment-fill" d="M126 84 L194 84 L238 122 L222 184 L204 178 L206 196 L114 196 L116 178 L98 184 L82 122 Z" />
+                    <path d="M142 84 L160 106 L178 84" class="svg-detail-line" fill="none" />
+                    <line x1="160" y1="106" x2="160" y2="188" class="svg-detail-line" />
+                  </g>
+                  <rect x="85" y="180" width="16" height="16" rx="8" transform="rotate(14 93 188)" class="svg-skin" />
+                  <rect x="219" y="180" width="16" height="16" rx="8" transform="rotate(-14 227 188)" class="svg-skin" />
+                  <g data-garment="belt">
+                    <rect x="113" y="188" width="94" height="12" rx="3" class="garment-fill" />
+                    <rect x="152" y="187" width="16" height="14" rx="2" class="svg-metal" />
+                  </g>
+                  <g data-garment="watch">
+                    <rect x="216" y="166" width="22" height="10" rx="3" transform="rotate(-14 227 171)" class="garment-fill" />
+                    <circle cx="227" cy="171" r="7" class="garment-fill" />
+                    <circle cx="227" cy="171" r="4" class="svg-watch-dial" />
+                  </g>
+                  <g data-garment="shoes">
+                    <path class="garment-fill" d="M102 332 L148 332 L150 350 C150 354, 144 356, 138 356 L92 356 C86 356, 86 348, 94 342 Z" />
+                    <path class="garment-fill" d="M172 332 L218 332 L226 342 C234 348, 234 356, 228 356 L182 356 C176 356, 170 354, 170 350 Z" />
+                  </g>
+                </svg>
+
+                <!-- Women Flat Outfit Illustration -->
+                <svg id="svg-women" class="outfit-svg is-hidden" viewBox="0 0 320 380" role="img" aria-label="Women outfit color preview illustration">
+                  <ellipse cx="160" cy="356" rx="86" ry="12" class="svg-shadow" />
+                  <path d="M130 46 C126 20, 194 20, 190 46 L194 78 C182 84, 138 84, 126 78 Z" class="svg-hair" />
+                  <circle cx="160" cy="48" r="22" class="svg-skin" />
+                  <path d="M138 42 C142 26, 178 26, 182 42 C172 34, 148 34, 138 42 Z" class="svg-hair" />
+                  <rect x="151" y="68" width="18" height="16" rx="6" class="svg-skin" />
+                  <g data-garment="bottoms">
+                    <path class="garment-fill" d="M122 192 L198 192 L216 334 L168 334 L160 250 L152 334 L104 334 Z" />
+                    <line x1="160" y1="198" x2="160" y2="250" class="svg-detail-line" />
+                  </g>
+                  <g data-garment="top">
+                    <path class="garment-fill" d="M128 84 L192 84 L228 118 L216 176 L198 172 L198 194 L122 194 L122 172 L104 176 L92 118 Z" />
+                    <path d="M144 84 Q160 104 176 84" class="svg-detail-line" fill="none" />
+                  </g>
+                  <circle cx="106" cy="182" r="8" class="svg-skin" />
+                  <circle cx="214" cy="182" r="8" class="svg-skin" />
+                  <g data-garment="dupatta/scarf">
+                    <path class="garment-fill" d="M126 84 C138 116, 168 148, 206 168 L194 198 C154 172, 126 136, 114 96 Z" />
+                    <path class="garment-fill" d="M114 96 L102 188 L118 196 L128 118 Z" />
+                  </g>
+                  <g data-garment="bag">
+                    <path d="M214 178 C214 162, 236 162, 236 178" class="svg-detail-line" fill="none" stroke-width="3" />
+                    <rect x="204" y="178" width="42" height="38" rx="7" class="garment-fill" />
+                    <line x1="206" y1="192" x2="244" y2="192" class="svg-detail-line" />
+                  </g>
+                  <g data-garment="footwear">
+                    <path class="garment-fill" d="M108 334 L148 334 L148 352 C148 356, 142 356, 134 356 L98 356 C92 356, 94 348, 102 342 Z" />
+                    <path class="garment-fill" d="M172 334 L212 334 L218 342 C226 348, 228 356, 222 356 L186 356 C178 356, 172 356, 172 352 Z" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="wheel-card" aria-label="Color wheel match explanation">
+                <h3 class="subblock-title">Harmony wheel</h3>
+                <svg id="match-color-wheel" class="color-wheel-svg" viewBox="0 0 180 180" role="img" aria-label="HSL color wheel diagram"></svg>
+                <p id="wheel-caption" class="muted-note">Shows how suggested hues relate to your chosen shade.</p>
+              </div>
+            </div>
+
+            <ul id="preview-legend" class="preview-legend" aria-label="Current outfit colors"></ul>
+          </div>
+
+          <div>
+            <h3 class="subblock-title">Suggested combinations</h3>
+            <div id="suggestions-list" class="suggestions-list"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Scroll Palette Showcase (4 palette steps as user scrolls) -->
+        <div id="scroll-palette-showcase" class="sticky-showcase-wrap" aria-label="Scroll palette showcase">
+          <div class="sticky-figure-box">
+            <h3 class="subblock-title">Scroll palette story</h3>
+            <svg id="showcase-figure-svg" class="outfit-svg" viewBox="0 0 320 360" role="img" aria-label="Scroll palette showcase outfit">
+              <ellipse cx="160" cy="340" rx="76" ry="11" class="svg-shadow" />
+              <circle cx="160" cy="48" r="22" class="svg-skin" />
+              <rect x="150" y="68" width="20" height="16" rx="6" class="svg-skin" />
+              <path id="showcase-bottom" class="garment-fill" d="M114 192 L206 192 L214 324 L172 324 L160 242 L148 324 L106 324 Z" />
+              <path id="showcase-top" class="garment-fill" d="M126 84 L194 84 L234 120 L220 180 L204 176 L206 194 L114 194 L116 176 L100 180 L86 120 Z" />
+              <path id="showcase-accent" class="garment-fill" d="M114 186 L206 186 L206 198 L114 198 Z" />
+            </svg>
+            <p id="showcase-active-label" class="muted-note">Step 1: Coastal navy &amp; sand</p>
+          </div>
+
+          <div id="showcase-steps-list" class="sticky-steps-list">
+            <article class="palette-step-card is-active" data-step-idx="0">
+              <h3 class="subblock-title">1. Coastal navy &amp; sand</h3>
+              <p class="muted-note">Deep navy anchored by warm beige neutrals for effortless daytime polish.</p>
+              <div class="palette-step-swatches">
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#1B365D"></span>Navy</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#D8C6A8"></span>Beige</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#A66E38"></span>Tan</span>
+              </div>
+            </article>
+            <article class="palette-step-card" data-step-idx="1">
+              <h3 class="subblock-title">2. Botanical olive &amp; cream</h3>
+              <p class="muted-note">Earthy olive paired with soft cream and terracotta coral accents.</p>
+              <div class="palette-step-swatches">
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#556B2F"></span>Olive</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#F1E8D6"></span>Cream</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#EB6147"></span>Coral</span>
+              </div>
+            </article>
+            <article class="palette-step-card" data-step-idx="2">
+              <h3 class="subblock-title">3. Plum rose &amp; lavender</h3>
+              <p class="muted-note">Analogous plum, dusty rose, and soft lilac for cohesive modern tonal layering.</p>
+              <div class="palette-step-swatches">
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#4F3037"></span>Plum</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#B76E79"></span>Rose</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#E7D8F1"></span>Lilac</span>
+              </div>
+            </article>
+            <article class="palette-step-card" data-step-idx="3">
+              <h3 class="subblock-title">4. Festive emerald &amp; gold</h3>
+              <p class="muted-note">Rich jewel emerald balanced by celebratory marigold gold and fuchsia highlights.</p>
+              <div class="palette-step-swatches">
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#00A896"></span>Emerald</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#F4C542"></span>Gold</span>
+                <span class="step-swatch-pill"><span class="mini-dot" style="background:#F72585"></span>Fuchsia</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Layering builder -->
+    <section id="sec-layers" class="app-section" aria-labelledby="title-sec-layers">
+      <div class="section-header section-head-anim">
+        <span class="section-step-label">Step 4 of 6</span>
+        <h2 id="title-sec-layers" class="section-title">Layering builder</h2>
+        <p class="section-desc">Stack Base, Mid, and Outer layers with seasonal rules, thickness checks, and pair harmony scores.</p>
+      </div>
+
+      <div class="section-card card-layer-stack">
+        <div class="layers-grid">
+          <div>
+            <h3 class="subblock-title">Season &amp; presets</h3>
+            <div id="layer-seasons" class="layer-seasons" role="group" aria-label="Select season"></div>
+            <div id="layer-presets" class="preset-list"></div>
+
+            <h3 class="subblock-title">Base / Mid / Outer stack</h3>
+            <div id="layer-builder-controls" class="layer-builder-controls"></div>
+          </div>
+
+          <div>
+            <div class="panel-top">
+              <div>
+                <h3 class="subblock-title">Stacked figure</h3>
+                <p id="layer-preview-summary" class="muted-note">3 Visible Layers · Men</p>
+              </div>
+              <div id="layer-stack-badge" class="score-badge score-great">92% · Great</div>
+            </div>
+
+            <div class="preview-stage">
+              <svg id="layer-svg-men" class="outfit-svg layer-svg" viewBox="0 0 320 390" role="img" aria-label="Men layered outfit preview">
+                <ellipse cx="160" cy="366" rx="86" ry="12" class="svg-shadow" />
+                <circle cx="160" cy="48" r="24" class="svg-skin" />
+                <path d="M138 42 C138 24, 182 24, 182 42 C178 32, 142 32, 138 42 Z" class="svg-hair" />
+                <rect x="150" y="68" width="20" height="18" rx="6" class="svg-skin" />
+                <g data-layer="bottom">
+                  <path class="garment-fill" d="M114 202 L206 202 L216 340 L174 340 L160 252 L146 340 L104 340 Z" />
+                </g>
+                <g data-layer="base" class="layer-animated">
+                  <path class="garment-fill" d="M126 84 L194 84 L238 122 L222 190 L204 184 L204 212 L116 212 L116 184 L98 190 L82 122 Z" />
+                  <path d="M142 84 L160 108 L178 84" class="svg-detail-line" fill="none" />
+                </g>
+                <g data-layer="mid" class="layer-animated">
+                  <path class="garment-fill" d="M124 88 L142 88 L160 116 L178 88 L196 88 L234 122 L220 180 L202 175 L202 204 L118 204 L118 175 L100 180 L86 122 Z" />
+                </g>
+                <g data-layer="outer" class="layer-animated">
+                  <path class="garment-fill" d="M118 86 L142 86 L146 214 L110 214 L112 172 L94 178 L78 122 Z" />
+                  <path class="garment-fill" d="M202 86 L178 86 L174 214 L210 214 L208 172 L226 178 L242 122 Z" />
+                </g>
+                <g data-layer="extra" class="layer-animated is-hidden">
+                  <path class="garment-fill" d="M136 80 Q160 98 184 80 L188 98 Q160 114 132 98 Z" />
+                  <path class="garment-fill" d="M146 98 L162 98 L158 148 L142 146 Z" />
+                </g>
+                <rect x="85" y="186" width="15" height="15" rx="7" transform="rotate(14 92 193)" class="svg-skin" />
+                <rect x="220" y="186" width="15" height="15" rx="7" transform="rotate(-14 227 193)" class="svg-skin" />
+                <path class="garment-fill" style="fill:#2d3440" d="M102 340 L148 340 L150 356 C150 360, 144 362, 138 362 L92 362 C86 362, 86 354, 94 348 Z" />
+                <path class="garment-fill" style="fill:#2d3440" d="M172 340 L218 340 L226 348 C234 354, 234 362, 228 362 L182 362 C176 362, 170 360, 170 356 Z" />
+              </svg>
+
+              <svg id="layer-svg-women" class="outfit-svg layer-svg is-hidden" viewBox="0 0 320 390" role="img" aria-label="Women layered outfit preview">
+                <ellipse cx="160" cy="366" rx="86" ry="12" class="svg-shadow" />
+                <path d="M130 46 C126 20, 194 20, 190 46 L194 78 C182 84, 138 84, 126 78 Z" class="svg-hair" />
+                <circle cx="160" cy="48" r="22" class="svg-skin" />
+                <path d="M138 42 C142 26, 178 26, 182 42 C172 34, 148 34, 138 42 Z" class="svg-hair" />
+                <rect x="151" y="68" width="18" height="16" rx="6" class="svg-skin" />
+                <g data-layer="bottom">
+                  <path class="garment-fill" d="M122 198 L198 198 L216 340 L168 340 L160 256 L152 340 L104 340 Z" />
+                </g>
+                <g data-layer="base" class="layer-animated">
+                  <path class="garment-fill" d="M128 84 L192 84 L228 118 L216 184 L198 180 L198 208 L122 208 L122 180 L104 184 L92 118 Z" />
+                  <path d="M144 84 Q160 104 176 84" class="svg-detail-line" fill="none" />
+                </g>
+                <g data-layer="mid" class="layer-animated">
+                  <path class="garment-fill" d="M126 88 L142 88 L160 116 L178 88 L194 88 L224 118 L214 176 L196 172 L196 200 L124 200 L124 172 L106 176 L96 118 Z" />
+                </g>
+                <g data-layer="outer" class="layer-animated">
+                  <path id="women-outer-left" class="garment-fill" d="M122 86 L144 86 L148 214 L116 214 L118 168 L102 174 L88 118 Z" />
+                  <path id="women-outer-right" class="garment-fill" d="M198 86 L176 86 L172 214 L204 214 L202 168 L218 174 L232 118 Z" />
+                </g>
+                <g data-layer="extra" class="layer-animated is-hidden">
+                  <path class="garment-fill" d="M138 80 Q160 98 182 80 L186 98 Q160 114 134 98 Z" />
+                  <path class="garment-fill" d="M144 98 L160 98 L154 152 L138 148 Z" />
+                </g>
+                <circle cx="104" cy="188" r="8" class="svg-skin" />
+                <circle cx="216" cy="188" r="8" class="svg-skin" />
+                <path class="garment-fill" style="fill:#2d3440" d="M108 340 L148 340 L148 356 C148 360, 142 362, 134 362 L98 362 C92 362, 94 354, 102 348 Z" />
+                <path class="garment-fill" style="fill:#2d3440" d="M172 340 L212 340 L218 348 C226 354, 228 362, 222 362 L186 362 C178 362, 172 360, 172 356 Z" />
+              </svg>
+            </div>
+            <p id="layer-stack-summary" class="muted-note" style="margin-top:0.5rem"></p>
+
+            <div id="layer-pair-scores" class="layer-pair-scores"></div>
+            <ul id="layer-rules-list" class="layer-rules-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Scan a garment -->
+    <section id="sec-scan" class="app-section" aria-labelledby="title-sec-scan">
+      <div class="section-header section-head-anim">
+        <span class="section-step-label">Step 5 of 6</span>
+        <h2 id="title-sec-scan" class="section-title">Scan a garment</h2>
+        <p class="section-desc">Sample a piece you own using your camera or photo upload—everything stays on your device.</p>
+      </div>
+
+      <div class="section-card card-scan-lab">
+        <div class="scan-grid">
+          <div>
+            <p class="scan-tip">
+              <strong>Tip:</strong> Use natural light, avoid shadows and glare, and hold the camera close to a flat part of the cloth.
+            </p>
+            <div class="scan-actions-row">
+              <button type="button" id="btn-start-camera" class="cta-brand-btn">Start camera</button>
+              <button type="button" id="btn-freeze-frame" class="secondary-btn" disabled>Freeze frame</button>
+              <button type="button" id="btn-stop-camera" class="secondary-btn" disabled>Stop camera</button>
+            </div>
+            <div class="scan-fallback-row">
+              <label for="scan-file-input" class="file-upload-label">
+                <span>Upload or capture photo</span>
+                <input type="file" id="scan-file-input" accept="image/*" capture="environment" class="sr-only">
+              </label>
+            </div>
+            <div id="scan-status" class="scan-status" role="status" aria-live="polite">
+              Start the rear camera or upload a photo of a garment to sample its color.
+            </div>
+            <div class="scan-viewport" id="scan-viewport">
+              <video id="scan-video" class="scan-media" playsinline muted></video>
+              <canvas id="scan-canvas" class="scan-media is-hidden"></canvas>
+              <div id="scan-reticle" class="scan-reticle" aria-hidden="true"></div>
+              <div id="scan-placeholder" class="scan-placeholder">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+                <p>Tap anywhere on the camera or uploaded photo to sample a 30×30 px patch.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subblock-title">Detected color</h3>
+            <div id="scan-result-card" class="scan-result-card">
+              <div class="scan-swatch-preview" id="scan-swatch" style="background-color:#1B365D"></div>
+              <div>
+                <div id="scan-color-name" class="scan-color-name">Navy</div>
+                <p id="scan-color-hex" class="scan-color-hex">#1B365D · Sampled #1B365D</p>
+                <p id="scan-confidence" class="scan-confidence">Sample a garment to see Delta E confidence.</p>
+                <label class="scan-adjust-label">
+                  <span>Fine-tune shade:</span>
+                  <input type="color" id="scan-color-adjust" value="#1B365D" aria-label="Adjust detected color">
+                </label>
+              </div>
+            </div>
+
+            <h3 class="subblock-title" style="margin-top:1rem">Top 3 dominant colors</h3>
+            <div id="scan-dominant-list" class="dominant-list"></div>
+
+            <div class="scan-save-form">
+              <label class="field-label">
+                <span>Garment type</span>
+                <select id="scan-type-select" class="field-select"></select>
+              </label>
+              <label class="field-label">
+                <span>Nickname (optional)</span>
+                <input type="text" id="scan-nickname" class="field-input" placeholder="e.g. Favorite linen shirt">
+              </label>
+            </div>
+
+            <div class="scan-cta-row">
+              <button type="button" id="btn-scan-save" class="cta-brand-btn">Save to my wardrobe</button>
+              <button type="button" id="btn-scan-match" class="secondary-btn">Find matches</button>
+            </div>
+            <p id="scan-save-feedback" class="scan-save-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: My wardrobe -->
+    <section id="sec-wardrobe" class="app-section" aria-labelledby="title-sec-wardrobe">
+      <div class="section-header section-head-anim">
+        <span class="section-step-label">Step 6 of 6</span>
+        <h2 id="title-sec-wardrobe" class="section-title">My wardrobe</h2>
+        <p class="section-desc">Save pieces locally, export JSON backups, and generate outfits straight from what you own.</p>
+      </div>
+
+      <div class="section-card card-wardrobe-vault">
+        <div class="wardrobe-grid-layout">
+          <div>
+            <h3 class="subblock-title">Add item</h3>
+            <form id="wardrobe-add-form" class="wardrobe-form">
+              <label class="field-label">
+                <span>Garment type</span>
+                <select id="wardrobe-add-type" class="field-select"></select>
+              </label>
+              <label class="field-label">
+                <span>Color</span>
+                <select id="wardrobe-add-color" class="field-select"></select>
+              </label>
+              <label class="field-label">
+                <span>Nickname (optional)</span>
+                <input type="text" id="wardrobe-add-nickname" class="field-input" placeholder="e.g. Office Oxford">
+              </label>
+              <button type="submit" class="cta-brand-btn">Add to wardrobe</button>
+            </form>
+
+            <h3 class="subblock-title">Filter &amp; backup</h3>
+            <div class="wardrobe-filters">
+              <label class="field-label">
+                <span>Layer role</span>
+                <select id="wardrobe-filter-role" class="field-select">
+                  <option value="all">All roles</option>
+                  <option value="base">Base</option>
+                  <option value="mid">Mid</option>
+                  <option value="outer">Outer</option>
+                  <option value="bottom">Bottom</option>
+                  <option value="footwear">Footwear</option>
+                  <option value="accessory">Accessory</option>
+                  <option value="fullbody">Fullbody</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>Color</span>
+                <select id="wardrobe-filter-color" class="field-select">
+                  <option value="all">All colors</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>Occasion</span>
+                <select id="wardrobe-filter-occasion" class="field-select">
+                  <option value="all">All occasions</option>
+                  <option value="Casual">Casual</option>
+                  <option value="Office">Office</option>
+                  <option value="Party">Party</option>
+                  <option value="Wedding/Festival">Wedding/Festival</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="backup-row">
+              <button type="button" id="btn-export-wardrobe" class="secondary-btn">Export JSON</button>
+              <label for="input-import-wardrobe" class="file-upload-label">
+                <span>Import JSON</span>
+                <input type="file" id="input-import-wardrobe" accept=".json,application/json" class="sr-only">
+              </label>
+            </div>
+            <p id="wardrobe-status" class="muted-note" aria-live="polite"></p>
+
+            <h3 class="subblock-title" style="margin-top:1rem">Saved items (<span id="wardrobe-count">0</span>)</h3>
+            <div id="wardrobe-grid" class="wardrobe-grid"></div>
+          </div>
+
+          <div>
+            <div class="panel-top">
+              <div>
+                <h3 class="subblock-title">Build outfit from my wardrobe</h3>
+                <p class="muted-note">Generates up to 3 scored looks from your owned pieces.</p>
+              </div>
+              <button type="button" id="btn-build-wardrobe-outfits" class="cta-brand-btn">Build outfits</button>
+            </div>
+            <div id="wardrobe-built-outfits" class="suggestions-list"></div>
+
+            <h3 class="subblock-title" style="margin-top:1.25rem">Complete this outfit</h3>
+            <div id="wardrobe-complete-panel" class="wardrobe-complete-panel">
+              <p class="muted-note">Click "Complete" on any item in your wardrobe list to generate suggestions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p class="footer-copy">Wardrobo — Know what goes with what.</p>
+    <button type="button" id="btn-replay-intro" class="replay-intro-link">Replay intro</button>
+  </footer>
+
+  <!-- Mobile Bottom Section Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile section navigation">
+    <a href="#sec-color" class="bottom-nav-link is-active" data-section="sec-color">Color</a>
+    <a href="#sec-garments" class="bottom-nav-link" data-section="sec-garments">Items</a>
+    <a href="#sec-preview" class="bottom-nav-link" data-section="sec-preview">Look</a>
+    <a href="#sec-layers" class="bottom-nav-link" data-section="sec-layers">Layers</a>
+    <a href="#sec-scan" class="bottom-nav-link" data-section="sec-scan">Scan</a>
+    <a href="#sec-wardrobe" class="bottom-nav-link" data-section="sec-wardrobe">Closet</a>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
