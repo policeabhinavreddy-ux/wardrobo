@@ -846,6 +846,7 @@ function activateShowcaseStep(stepIdx) {
 }
 
 function bindStickyPaletteShowcase() {
+  if (!dom.showcaseStepCards || !dom.showcaseStepCards.length) return;
   activateShowcaseStep(0);
 
   dom.showcaseStepCards.forEach((card) => {
@@ -1362,8 +1363,7 @@ function bindScanEvents() {
     state.selectedComboIndex = 0;
     renderColorAndPreviewSections();
     renderGarmentsSection();
-    const previewEl = document.getElementById("sec-preview");
-    if (previewEl) previewEl.scrollIntoView({ behavior: "smooth" });
+    setActiveSection("sec-preview", { scroll: true });
   });
 }
 
@@ -1825,30 +1825,52 @@ function bindWardrobeEvents() {
 // SCROLL-SPY NAVIGATION & CAMERA CLEANUP ON SCROLL AWAY
 // ============================================================================
 
-function bindScrollSpy() {
-  const sectionIds = ["sec-color", "sec-garments", "sec-preview", "sec-layers", "sec-scan", "sec-wardrobe"];
-  const setActiveNav = (activeId) => {
-    dom.navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("data-section") === activeId);
-    });
-  };
+const SECTION_IDS = ["sec-color", "sec-garments", "sec-preview", "sec-layers", "sec-scan", "sec-wardrobe"];
 
-  if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveNav(entry.target.id);
-        } else if (entry.target.id === "sec-scan" && state.cameraStream) {
-          stopActiveCamera();
-        }
-      });
-    }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 });
+function setActiveSection(sectionId, { updateHash = true, scroll = false } = {}) {
+  const targetId = SECTION_IDS.includes(sectionId) ? sectionId : "sec-color";
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) sectionObserver.observe(el);
-    });
+  if (targetId !== "sec-scan" && state.cameraStream) {
+    stopActiveCamera();
   }
+
+  SECTION_IDS.forEach((id) => {
+    const secEl = document.getElementById(id);
+    if (secEl) {
+      secEl.classList.toggle("is-active-panel", id === targetId);
+    }
+  });
+
+  document.querySelectorAll(".nav-section-link, .bottom-nav-link").forEach((link) => {
+    link.classList.toggle("is-active", link.getAttribute("data-section") === targetId);
+  });
+
+  if (updateHash && window.location.hash !== `#${targetId}`) {
+    history.replaceState(null, "", `#${targetId}`);
+  }
+
+  if (scroll) {
+    const shell = document.querySelector(".sections-shell");
+    if (shell) shell.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function bindScrollSpy() {
+  document.querySelectorAll(".nav-section-link, .bottom-nav-link").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("data-section");
+      if (!targetId) return;
+      event.preventDefault();
+      setActiveSection(targetId, { scroll: true });
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    const hashId = window.location.hash.replace("#", "");
+    if (SECTION_IDS.includes(hashId)) {
+      setActiveSection(hashId, { updateHash: false, scroll: true });
+    }
+  });
 }
 
 function bindGlobalEvents() {
@@ -1868,8 +1890,7 @@ function bindGlobalEvents() {
       const jumpGender = btn.getAttribute("data-jump-gender");
       const jumpTarget = btn.getAttribute("data-jump-target");
       if (jumpGender) setGenderMode(jumpGender);
-      const targetEl = document.getElementById(jumpTarget);
-      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+      if (jumpTarget) setActiveSection(jumpTarget, { scroll: true });
     });
   });
 
@@ -1918,6 +1939,9 @@ export function initApp() {
   bindWardrobeEvents();
   bindStickyPaletteShowcase();
   bindScrollSpy();
+
+  const initialHash = window.location.hash.replace("#", "");
+  setActiveSection(SECTION_IDS.includes(initialHash) ? initialHash : "sec-color", { updateHash: false });
 
   renderColorAndPreviewSections();
   renderGarmentsSection();

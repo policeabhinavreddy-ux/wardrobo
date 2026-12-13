@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="wardrobo-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="theme-men.css">
   <link rel="stylesheet" href="theme-women.css">
@@ -22,52 +22,11 @@
   <!-- Scroll Progress Bar (brand gradient) -->
   <div class="scroll-progress-bar" aria-hidden="true"></div>
 
-  <!-- Layered Light Continuous Animated Background (Cloud Dancer base) -->
+  <!-- Clean Ambient Background -->
   <div id="creative-bg" class="creative-bg" aria-hidden="true">
-    <div class="fabric-weave"></div>
     <span class="bg-blob blob-1"></span>
     <span class="bg-blob blob-2"></span>
     <span class="bg-blob blob-3"></span>
-    <span class="bg-blob blob-4"></span>
-
-    <div class="pattern-layer pattern-men"></div>
-
-    <!-- Women organic flowing curves & floral outlines -->
-    <svg class="pattern-layer pattern-women" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
-      <path d="M-40 220 C160 120, 320 340, 520 210 C680 110, 760 260, 860 180" fill="none" stroke="#B76E79" stroke-width="2" />
-      <path d="M-40 520 C180 640, 360 400, 560 540 C700 620, 780 480, 860 560" fill="none" stroke="#9A7BB0" stroke-width="2" />
-      <circle cx="640" cy="180" r="46" fill="none" stroke="#B76E79" stroke-width="1.6" />
-      <circle cx="640" cy="180" r="22" fill="none" stroke="#4F3037" stroke-width="1.4" />
-      <circle cx="160" cy="600" r="54" fill="none" stroke="#9A7BB0" stroke-width="1.6" />
-    </svg>
-
-    <!-- Festive paisley & rangoli patterns -->
-    <svg class="pattern-layer pattern-festive" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
-      <g fill="none" stroke-width="1.8">
-        <circle cx="160" cy="180" r="52" stroke="#F72585" stroke-dasharray="6 6" />
-        <circle cx="160" cy="180" r="30" stroke="#F4C542" />
-        <path d="M630 170 C670 140, 700 200, 650 240 C610 220, 600 190, 630 170 Z" stroke="#7209B7" />
-        <circle cx="620" cy="590" r="64" stroke="#00A896" stroke-dasharray="8 6" />
-        <path d="M620 536 L634 576 L674 590 L634 604 L620 644 L606 604 L566 590 L606 576 Z" stroke="#F4C542" />
-      </g>
-    </svg>
-
-    <!-- Two continuously moving stitched dashed thread lines -->
-    <div class="bg-thread thread-line-a">
-      <svg viewBox="0 0 48 1200" preserveAspectRatio="none">
-        <path class="bg-thread-path bg-thread-straight" d="M24 0 L24 1200" />
-        <path class="bg-thread-path bg-thread-curve" d="M24 0 Q40 150 24 300 T24 600 T24 900 T24 1200" />
-      </svg>
-    </div>
-    <div class="bg-thread thread-line-b">
-      <svg viewBox="0 0 48 1200" preserveAspectRatio="none">
-        <path class="bg-thread-path bg-thread-straight" d="M24 0 L24 1200" />
-        <path class="bg-thread-path bg-thread-curve" d="M24 0 Q8 150 24 300 T24 600 T24 900 T24 1200" />
-      </svg>
-    </div>
-
-    <!-- Floating fabric items populated by background.js (20 desktop / 10 mobile) -->
-    <div id="bg-floating-items" class="bg-floating-items"></div>
   </div>
 
   <!-- 10-Second Animated Intro Overlay (Wardrobo) -->
@@ -180,13 +139,10 @@
   <header class="app-header">
     <div class="header-inner">
       <a href="#hero-split" class="brand-link" aria-label="Wardrobo home">
-        <svg class="header-logo-svg" viewBox="0 0 260 64" fill="none" role="img" aria-label="Wardrobo">
-          <path class="w-hook" d="M44 22 C44 13, 52 9, 58 13 C62 16, 60 22, 54 24 L44 29" stroke="#FF6B35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-          <path class="w-stroke w-1" d="M12 22 L24 50" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
-          <path class="w-stroke w-2" d="M24 50 L44 29" stroke="#0047AB" stroke-width="4.5" stroke-linecap="round" />
-          <path class="w-stroke w-3" d="M44 29 L64 50" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" />
-          <path class="w-stroke w-4" d="M64 50 L76 22" stroke="#18202B" stroke-width="4.5" stroke-linecap="round" />
-          <text x="90" y="44" fill="#18202B" font-family="Poppins, -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8">Wardrobo</text>
+        <svg class="header-logo-svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="Wardrobo">
+          <path d="M24 10 C24 6.5, 28.5 5, 31 7.5 C32.8 9.3, 31.5 12, 28.5 13.2 L24 15.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M8 18 L15.5 36 L24 21 L32.5 36 L40 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="54" y="32" fill="currentColor" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6">Wardrobo</text>
         </svg>
       </a>
 
@@ -271,13 +227,8 @@
     </div>
   </section>
 
-  <!-- 6 Ordered Editorial Sections linked by a Stitched Dashed Thread -->
+  <!-- Streamlined Studio Sections -->
   <main class="sections-shell">
-    <div class="stitched-thread-wrap" aria-hidden="true">
-      <svg class="stitched-thread-svg" viewBox="0 0 24 1000" preserveAspectRatio="none">
-        <path class="stitched-thread-path stitched-thread-overlay-draw" d="M12 0 L12 1000" />
-      </svg>
-    </div>
 
     <!-- SECTION 1: Pick a color -->
     <section id="sec-color" class="app-section" aria-labelledby="title-sec-color">
@@ -436,60 +387,6 @@
           </div>
         </div>
 
-        <!-- Sticky Scroll Palette Showcase (4 palette steps as user scrolls) -->
-        <div id="scroll-palette-showcase" class="sticky-showcase-wrap" aria-label="Scroll palette showcase">
-          <div class="sticky-figure-box">
-            <h3 class="subblock-title">Scroll palette story</h3>
-            <svg id="showcase-figure-svg" class="outfit-svg" viewBox="0 0 320 360" role="img" aria-label="Scroll palette showcase outfit">
-              <ellipse cx="160" cy="340" rx="76" ry="11" class="svg-shadow" />
-              <circle cx="160" cy="48" r="22" class="svg-skin" />
-              <rect x="150" y="68" width="20" height="16" rx="6" class="svg-skin" />
-              <path id="showcase-bottom" class="garment-fill" d="M114 192 L206 192 L214 324 L172 324 L160 242 L148 324 L106 324 Z" />
-              <path id="showcase-top" class="garment-fill" d="M126 84 L194 84 L234 120 L220 180 L204 176 L206 194 L114 194 L116 176 L100 180 L86 120 Z" />
-              <path id="showcase-accent" class="garment-fill" d="M114 186 L206 186 L206 198 L114 198 Z" />
-            </svg>
-            <p id="showcase-active-label" class="muted-note">Step 1: Coastal navy &amp; sand</p>
-          </div>
-
-          <div id="showcase-steps-list" class="sticky-steps-list">
-            <article class="palette-step-card is-active" data-step-idx="0">
-              <h3 class="subblock-title">1. Coastal navy &amp; sand</h3>
-              <p class="muted-note">Deep navy anchored by warm beige neutrals for effortless daytime polish.</p>
-              <div class="palette-step-swatches">
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#1B365D"></span>Navy</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#D8C6A8"></span>Beige</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#A66E38"></span>Tan</span>
-              </div>
-            </article>
-            <article class="palette-step-card" data-step-idx="1">
-              <h3 class="subblock-title">2. Botanical olive &amp; cream</h3>
-              <p class="muted-note">Earthy olive paired with soft cream and terracotta coral accents.</p>
-              <div class="palette-step-swatches">
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#556B2F"></span>Olive</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#F1E8D6"></span>Cream</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#EB6147"></span>Coral</span>
-              </div>
-            </article>
-            <article class="palette-step-card" data-step-idx="2">
-              <h3 class="subblock-title">3. Plum rose &amp; lavender</h3>
-              <p class="muted-note">Analogous plum, dusty rose, and soft lilac for cohesive modern tonal layering.</p>
-              <div class="palette-step-swatches">
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#4F3037"></span>Plum</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#B76E79"></span>Rose</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#E7D8F1"></span>Lilac</span>
-              </div>
-            </article>
-            <article class="palette-step-card" data-step-idx="3">
-              <h3 class="subblock-title">4. Festive emerald &amp; gold</h3>
-              <p class="muted-note">Rich jewel emerald balanced by celebratory marigold gold and fuchsia highlights.</p>
-              <div class="palette-step-swatches">
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#00A896"></span>Emerald</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#F4C542"></span>Gold</span>
-                <span class="step-swatch-pill"><span class="mini-dot" style="background:#F72585"></span>Fuchsia</span>
-              </div>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 

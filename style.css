@@ -1235,3 +1235,139 @@ select:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Wardrobo — Clean Modern UI Polish (Compact, Tabbed & Minimal)
+   ========================================================================== */
+
+.header-logo-svg {
+  height: 34px;
+  width: auto;
+  color: var(--ink);
+}
+
+/* Compact Hero Banner (no full-screen scroll wall) */
+.hero-split {
+  min-height: 280px !important;
+  max-height: 360px;
+}
+
+.hero-panel {
+  padding: 1.75rem 1.5rem !important;
+}
+
+.hero-display-word {
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem) !important;
+}
+
+.hero-logo-badge {
+  display: none !important;
+}
+
+/* Tabbed Studio Workspace (short, focused, zero endless scroll) */
+.sections-shell {
+  padding-top: 1.5rem !important;
+  padding-bottom: 4.5rem !important;
+}
+
+.app-section {
+  display: none;
+  padding: 0.75rem 0 1.5rem !important;
+  margin: 0 !important;
+}
+
+.app-section.is-active-panel {
+  display: block;
+  animation: panelFadeIn 0.24s ease;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-step-label {
+  display: none !important;
+}
+
+.section-header {
+  margin-bottom: 1.15rem !important;
+}
+
+/* Clean Card Styling */
+.section-card {
+  background: var(--surface-card) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 24, 33, 0.08) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-soft) !important;
+  padding: 1.5rem !important;
+}
+
+.suggestion-card,
+.layer-slot-card,
+.garment-type-card,
+.wardrobe-item-card,
+.scan-result-card {
+  border: 1px solid rgba(20, 24, 33, 0.08) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(20, 24, 33, 0.03) !important;
+}
+
+/* Reduce Color Badge Clutter & Keep Swatches Concise */
+.garment-btn-swatch,
+.layer-role-badge {
+  display: none !important;
+}
+
+.color-swatch-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+}
+
+.color-swatch-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  padding: 0.4rem 0.75rem !important;
+  border-radius: 999px !important;
+  min-height: 36px !important;
+}
+
+.swatch-chip {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0;
+}
+
+.swatch-label {
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+}
+
+.score-badge {
+  font-size: 0.75rem !important;
+  padding: 0.2rem 0.55rem !important;
+  font-weight: 600 !important;
+}
+
+/* Mobile Compact Adjustments */
+@media (max-width: 768px) {
+  .hero-split {
+    min-height: auto !important;
+    max-height: none !important;
+  }
+
+  .section-card {
+    padding: 1.1rem !important;
+  }
+}

@@ -226,15 +226,19 @@ export function analyzeHexColor(hex) {
 }
 
 /**
- * Start rear camera (`facingMode: "environment"`) cleanly with clear error messages.
+ * Start rear camera (`facingMode: "environment"`) cleanly with automatic
+ * fallback to default camera and clear error messages.
  */
 export async function startCameraStream(videoEl) {
   if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-    throw new Error("Camera access requires HTTPS or localhost. Use the image upload option below instead.");
+    throw new Error("Camera access requires HTTPS or localhost. Use the photo upload option below instead.");
   }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     throw new Error("Camera API is unavailable in this browser. Use the photo upload fallback below.");
   }
+
+  videoEl.setAttribute("playsinline", "");
+  videoEl.muted = true;
 
   let stream;
   try {
@@ -243,16 +247,39 @@ export async function startCameraStream(videoEl) {
       audio: false
     });
   } catch (err) {
-    if (err && err.name === "NotAllowedError") {
-      throw new Error("Camera permission was denied. Allow camera access or use the photo upload fallback below.");
+    if (err && (err.name === "OverconstrainedError" || err.name === "ConstraintNotSatisfiedError")) {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      } catch (fallbackErr) {
+        err = fallbackErr;
+      }
     }
-    if (err && err.name === "NotFoundError") {
-      throw new Error("No camera device was detected. Upload or capture a photo using the fallback below.");
+    if (!stream) {
+      if (err && err.name === "NotAllowedError") {
+        throw new Error("Camera permission was denied. Allow camera access or use the photo upload fallback below.");
+      }
+      if (err && err.name === "NotFoundError") {
+        throw new Error("No camera device was detected. Upload or capture a photo using the fallback below.");
+      }
+      if (err && err.name === "NotReadableError") {
+        throw new Error("Camera is busy in another app. Close other camera apps or use photo upload below.");
+      }
+      throw new Error("Could not start camera (" + (err && err.message ? err.message : "unknown error") + "). Use photo upload instead.");
     }
-    throw new Error("Could not start camera (" + (err && err.message ? err.message : "unknown error") + "). Use photo upload instead.");
   }
 
   videoEl.srcObject = stream;
+  await new Promise((resolve) => {
+    if (videoEl.readyState >= 1) {
+      resolve();
+      return;
+    }
+    const timer = setTimeout(resolve, 1500);
+    videoEl.addEventListener("loadedmetadata", () => {
+      clearTimeout(timer);
+      resolve();
+    }, { once: true });
+  });
   await videoEl.play();
   return stream;
 }

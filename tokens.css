@@ -1,75 +1,75 @@
 /* ==========================================================================
-   Wardrobo — Design Tokens (Light-Only Editorial Palette & Fluid Type Scale)
+   Wardrobo — Design Tokens (Light & Dark Mode + Modern Type Scale)
    ========================================================================== */
 
 :root {
-  /* Shared Core Palette */
-  --base: #F0EEE9;       /* Cloud Dancer */
-  --ink: #18202B;        /* Primary high-contrast ink */
-  --ink-muted: #4A5568;  /* WCAG AA >= 4.5:1 on Cloud Dancer & Eggshell */
-  --brand: #FF6B35;      /* Main CTA buttons only */
-  --brand-ink: #18202B;  /* >= 6.2:1 WCAG AA contrast on #FF6B35 */
-  --cobalt: #0047AB;
-  --emerald: #00A896;
-  --gold: #F4C542;
+  /* Shared Core Palette (Light Mode Default) */
+  --base: #F6F5F2;
+  --ink: #141821;
+  --ink-muted: #525D6D;
+  --brand: #FF6B35;
+  --brand-ink: #141821;
+  --cobalt: #2563EB;
+  --emerald: #059669;
+  --gold: #D97706;
 
   /* Men's Theme Tokens */
-  --m-navy: #0E1527;
+  --m-navy: #0F172A;
   --m-leather: #A3947D;
-  --m-cobalt: #0047AB;
-  --m-coral: #EB6147;
-  --m-egg: #F7F7F7;
+  --m-cobalt: #2563EB;
+  --m-coral: #EA580C;
+  --m-egg: #FFFFFF;
 
   /* Women's Theme Tokens */
   --w-plum: #4F3037;
   --w-rose: #B76E79;
   --w-blush: #F2C6C2;
-  --w-lavender: #9A7BB0;
-  --w-lilac: #E7D8F1;
+  --w-lavender: #8B5CF6;
+  --w-lilac: #EDE9FE;
 
   /* Festive / Indian Wear Tokens */
-  --f-fuchsia: #F72585;
-  --f-violet: #7209B7;
-  --f-gold: #F4C542;
-  --f-emerald: #00A896;
+  --f-fuchsia: #DB2777;
+  --f-violet: #7C3AED;
+  --f-gold: #D97706;
+  --f-emerald: #059669;
 
-  /* Active Semantic Theme Defaults (overridden by theme-men / theme-women / theme-festive) */
+  /* Active Semantic Theme Defaults */
   --theme-primary: var(--m-navy);
   --theme-accent: var(--m-cobalt);
   --theme-soft: var(--m-egg);
-  --theme-tint: rgba(163, 148, 125, 0.16);
-  --theme-border: rgba(14, 21, 39, 0.14);
-  --theme-border-strong: rgba(0, 71, 171, 0.48);
-  --theme-on-primary: #F7F7F7;
-  --surface-card: #F7F7F7;
-  --surface-subtle: #E7E4DD;
-  --progress-grad: linear-gradient(90deg, var(--brand), var(--cobalt), var(--emerald), var(--gold));
+  --theme-tint: rgba(37, 99, 235, 0.08);
+  --theme-border: rgba(20, 24, 33, 0.1);
+  --theme-border-strong: rgba(37, 99, 235, 0.42);
+  --theme-on-primary: #FFFFFF;
+  --surface-card: rgba(255, 255, 255, 0.86);
+  --surface-subtle: #ECEAE4;
+  --progress-grad: linear-gradient(90deg, var(--brand), var(--cobalt), var(--emerald));
 
-  /* Compatibility Score Badges (Accessible light-mode contrast) */
-  --score-great-bg: rgba(0, 168, 150, 0.16);
-  --score-great-fg: #055148;
-  --score-good-bg: rgba(0, 71, 171, 0.14);
-  --score-good-fg: #003580;
-  --score-okay-bg: rgba(244, 197, 66, 0.34);
-  --score-okay-fg: #4D3800;
-  --score-avoid-bg: rgba(235, 97, 71, 0.2);
-  --score-avoid-fg: #7A1F12;
+  /* Compatibility Score Badges */
+  --score-great-bg: rgba(5, 150, 105, 0.14);
+  --score-great-fg: #065F46;
+  --score-good-bg: rgba(37, 99, 235, 0.12);
+  --score-good-fg: #1E40AF;
+  --score-okay-bg: rgba(217, 119, 6, 0.16);
+  --score-okay-fg: #92400E;
+  --score-avoid-bg: rgba(220, 38, 38, 0.14);
+  --score-avoid-fg: #991B1B;
 
   /* Typography Families */
-  --font-heading: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Fluid Type Scale via clamp() */
-  --fs-display: clamp(3.5rem, 6vw + 1.2rem, 7.5rem);   /* 56px - 120px */
-  --fs-h1: clamp(2.5rem, 3.6vw + 1rem, 4.5rem);        /* 40px - 72px */
-  --fs-h2: clamp(1.75rem, 1.8vw + 1rem, 2.75rem);      /* 28px - 44px */
-  --fs-h3: clamp(1.25rem, 0.9vw + 0.95rem, 1.75rem);   /* 20px - 28px */
-  --fs-body: clamp(1rem, 0.25vw + 0.94rem, 1.125rem);  /* 16px - 18px */
-  --fs-small: clamp(0.8125rem, 0.12vw + 0.78rem, 0.875rem); /* 13px - 14px */
+  --fs-display: clamp(2.5rem, 4.5vw + 1rem, 4.75rem);
+  --fs-h1: clamp(2rem, 2.8vw + 0.9rem, 3.25rem);
+  --fs-h2: clamp(1.4rem, 1.4vw + 0.85rem, 2rem);
+  --fs-h3: clamp(1.125rem, 0.7vw + 0.9rem, 1.375rem);
+  --fs-body: clamp(0.9375rem, 0.2vw + 0.88rem, 1.03rem);
+  --fs-small: clamp(0.8125rem, 0.1vw + 0.78rem, 0.875rem);
 
   /* Shadows & Radii */
-  --radius-card: 20px;
+  --radius-card: 16px;
   --radius-pill: 999px;
-  --shadow-soft: 0 10px 30px rgba(24, 32, 43, 0.07), 0 2px 6px rgba(24, 32, 43, 0.04);
-  --shadow-lift: 0 18px 40px rgba(24, 32, 43, 0.12);
+  --shadow-soft: 0 4px 20px rgba(20, 24, 33, 0.05), 0 1px 3px rgba(20, 24, 33, 0.04);
+  --shadow-lift: 0 12px 30px rgba(20, 24, 33, 0.09);
 }
