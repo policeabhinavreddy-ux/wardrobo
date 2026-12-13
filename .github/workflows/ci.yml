@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check ES module syntax
+        run: |
+          for file in *.js; do
+            echo "Checking $file"
+            node --check --input-type=module < "$file"
+          done
+
+      - name: Verify required static files exist
+        run: |
+          for req in index.html app.js style.css tokens.css README.md LICENSE; do
+            test -f "$req" || { echo "Missing $req"; exit 1; }
+          done

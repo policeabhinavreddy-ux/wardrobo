@@ -4,6 +4,8 @@
 
 # Wardrobo — *Know what goes with what.*
 
+**Live Demo:** [policeabhinavreddy-ux.github.io/wardrobo](https://policeabhinavreddy-ux.github.io/wardrobo/)
+
 **Wardrobo** is a light-only, responsive, client-side outfit color, layering, and wardrobe studio built with plain HTML, CSS, and JavaScript (ES modules). Everything stays in your browser (`localStorage` and `sessionStorage`)—no backend, no accounts, and no uploaded images or camera frames.
 
 ## Screenshots
@@ -40,7 +42,7 @@
 ## File Structure
 
 ```text
-ColorMatch/
+wardrobo/
 ├── index.html          # Light-only shell, inline animated logo, split hero, 6 sections
 ├── wardrobo-logo.svg   # Brand logo (4 animated W strokes + hanger hook + wordmark)
 ├── wardrobo-icon.svg   # App icon & favicon
@@ -60,9 +62,11 @@ ColorMatch/
 ├── colorDetect.js      # On-device camera/image color sampling & k-means
 ├── wardrobe.js         # localStorage CRUD, JSON backup & outfit builders
 ├── figures.js          # Reusable inline SVG figure generator (8+ diverse cast)
-├── intro.js            # 10.0s intro timeline & Web Audio beat
+├── intro.js            # 15.0s intro timeline & Web Audio beat
 ├── intro.css           # Intro stage styling
 ├── screenshots/        # Verified desktop screenshots
+├── .github/workflows/  # CI syntax & static asset checks
+├── LICENSE             # MIT License
 └── README.md           # Documentation, palette, and screenshots
 ```
 
@@ -93,3 +97,7 @@ Then open `http://localhost:4173`.
 - **Lighting affects camera accuracy**: Warm indoor lighting or shadows can shift detected shades; indirect natural daylight works best.
 - **Manual garment classification**: Color is sampled automatically, while garment type is chosen manually.
 - **Local browser storage**: Wardrobe items and gender preference are stored only in `localStorage` on the current browser; use **Export JSON** for backups.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
